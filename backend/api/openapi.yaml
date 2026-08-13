@@ -1,0 +1,222 @@
+openapi: 3.0.3
+info:
+  title: Sistem Data Mahasiswa API
+  description: >
+    REST API untuk CRUD data mahasiswa & jurusan.
+    Dibuat untuk Technical Test PT Lamda Digitama Indonesia - Aplikasi 1
+    (React + Go + PostgreSQL).
+  version: "1.0.0"
+servers:
+  - url: /api
+    description: Base path API
+
+tags:
+  - name: mahasiswa
+  - name: jurusan
+
+paths:
+  /mahasiswa:
+    get:
+      tags: [mahasiswa]
+      summary: List & search mahasiswa
+      parameters:
+        - name: search
+          in: query
+          description: Cari berdasarkan nama atau NIM
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Daftar mahasiswa
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MahasiswaDetail"
+    post:
+      tags: [mahasiswa]
+      summary: Tambah mahasiswa baru
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MahasiswaInput"
+      responses:
+        "201":
+          description: Berhasil dibuat
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Mahasiswa"
+        "422":
+          description: Validasi gagal
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: NIM sudah terdaftar
+
+  /mahasiswa/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      tags: [mahasiswa]
+      summary: Ambil detail satu mahasiswa
+      responses:
+        "200":
+          description: Detail mahasiswa
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MahasiswaDetail"
+        "404":
+          description: Tidak ditemukan
+    put:
+      tags: [mahasiswa]
+      summary: Update data mahasiswa
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MahasiswaInput"
+      responses:
+        "200":
+          description: Berhasil diupdate
+        "404":
+          description: Tidak ditemukan
+        "422":
+          description: Validasi gagal
+    delete:
+      tags: [mahasiswa]
+      summary: Hapus data mahasiswa
+      responses:
+        "204":
+          description: Berhasil dihapus
+        "404":
+          description: Tidak ditemukan
+
+  /mahasiswa/export:
+    get:
+      tags: [mahasiswa]
+      summary: Export data mahasiswa
+      parameters:
+        - name: format
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [excel, pdf, csv, json]
+        - name: search
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: File hasil export
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+
+  /jurusan:
+    get:
+      tags: [jurusan]
+      summary: List semua jurusan (sumber dropdown)
+      responses:
+        "200":
+          description: Daftar jurusan
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Jurusan"
+
+components:
+  schemas:
+    Jurusan:
+      type: object
+      properties:
+        id_jurusan:
+          type: integer
+        nama_jurusan:
+          type: string
+        fakultas:
+          type: string
+        jenjang:
+          type: string
+
+    Mahasiswa:
+      type: object
+      properties:
+        id:
+          type: integer
+        nama:
+          type: string
+        umur:
+          type: integer
+        nim:
+          type: string
+        tgl_lahir:
+          type: string
+          format: date
+        alamat:
+          type: string
+        id_jurusan:
+          type: integer
+
+    MahasiswaInput:
+      type: object
+      required: [nama, umur, nim, tgl_lahir, id_jurusan]
+      properties:
+        nama:
+          type: string
+        umur:
+          type: integer
+        nim:
+          type: string
+        tgl_lahir:
+          type: string
+          format: date
+          example: "2003-05-14"
+        alamat:
+          type: string
+        id_jurusan:
+          type: integer
+
+    MahasiswaDetail:
+      allOf:
+        - $ref: "#/components/schemas/Mahasiswa"
+        - type: object
+          properties:
+            nama_jurusan:
+              type: string
+            fakultas:
+              type: string
+            jenjang:
+              type: string
+
+    ValidationError:
+      type: object
+      properties:
+        field:
+          type: string
+        message:
+          type: string
+
+    ErrorResponse:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            $ref: "#/components/schemas/ValidationError"
