@@ -1,0 +1,59 @@
+:root {
+  --bg: #f3f5fa;
+  --surface: #ffffff;
+  --ink: #101828;
+  --ink-soft: #5a6478;
+  --primary: #1e3a5f;
+  --primary-dark: #14283f;
+  --accent: #c98a2c;
+  --border: #e3e7ee;
+  --danger: #b3261e;
+  --danger-bg: #fdecea;
+  --success: #1d7a4c;
+
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
