@@ -4,6 +4,8 @@ import (
 	"log"
 	"net/http"
 
+	"github.com/joho/godotenv"
+
 	"app1backend/internal/config"
 	"app1backend/internal/db"
 	"app1backend/internal/handlers"
@@ -11,6 +13,11 @@ import (
 )
 
 func main() {
+	// Load .env untuk dev lokal (go run .). Diabaikan kalau filenya tidak
+	// ada — di Docker/production env var sudah di-inject langsung oleh
+	// platform, jadi tidak butuh file ini.
+	_ = godotenv.Load()
+
 	cfg := config.Load()
 
 	conn := db.Connect(cfg)

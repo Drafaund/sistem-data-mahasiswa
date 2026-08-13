@@ -3,6 +3,7 @@ module app1backend
 go 1.22
 
 require (
+	github.com/joho/godotenv v1.5.1
 	github.com/jung-kurt/gofpdf v1.16.2
 	github.com/lib/pq v1.12.3
 	github.com/xuri/excelize/v2 v2.8.1
